@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResearchHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--l:#1d3d6d;--m:#9fb4d3;--a:#35b6ff;--ok:#34d399;--w:#f5a524;--c:rgba(12,33,68,.72)}
+body{font:15px/1.5 'Be Vietnam Pro',system-ui,sans-serif;color:#f3f8ff;min-height:100vh;background:radial-gradient(900px 520px at 78% 8%,#0f3d7d,transparent 65%),#05122a}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:46px 46px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:var(--a);font-weight:700;cursor:pointer}h1{font-size:34px;font-weight:800;letter-spacing:-.5px}h2{font-size:22px;font-weight:700}h3{font-size:19px}
+.m{color:var(--m)}small{font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.top{position:sticky;top:0;z-index:30;height:76px;display:flex;align-items:center;gap:20px;padding:0 50px;background:#06183acc;backdrop-filter:blur(16px);border-bottom:1px solid var(--l)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px}
+.lg{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#34c8ff,#1676ff);display:grid;place-items:center;color:#fff;box-shadow:0 0 24px #1d8cff66}
+.mode{margin:0 auto;display:flex;align-items:center;gap:12px}.mode small{font-weight:700;color:#cfe0f7;font-size:14px}
+.sg{padding:12px 20px;border-radius:12px;background:#0f3a6e;border:1px solid #2a74b8;color:var(--a);font-weight:700;font-size:17px}
+.burger{display:none}
+.app{display:grid;grid-template-columns:356px 1fr}
+.side{position:sticky;top:76px;height:calc(100vh - 76px);overflow:auto;margin-left:50px;width:306px;padding:30px 20px;border-right:1px solid var(--l);background:#071a3799;backdrop-filter:blur(10px)}
+.side .logo{margin:0 0 30px 14px}
+.me{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--l);border-radius:16px;background:#0e2b55;margin-bottom:26px}
+.av{width:46px;height:46px;border-radius:50%;background:#0d3a6a;border:1px solid #2a74b8;display:grid;place-items:center;color:var(--a);flex:none}
+.ni{display:flex;gap:16px;align-items:center;width:100%;padding:14px 18px;border-radius:12px;font-weight:600;font-size:17px;color:#dbe8fb;transition:.2s}
+.ni:hover{background:#0f2a52;transform:translateX(3px)}.ni.on{background:#10294f;color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
+.main{padding:0 50px 80px 43px;min-width:0}.ub{height:106px;display:flex;justify-content:flex-end;align-items:center;gap:14px;position:relative}
+.bell{position:relative;width:48px;height:48px;border-radius:14px;background:#0e2b55;border:1px solid var(--l);display:grid;place-items:center}
+.bd{position:absolute;top:-6px;right:-6px;background:#ff5d7a;border-radius:99px;font-size:12px;padding:1px 7px;font-weight:800}
+.uid{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.nb{position:absolute;top:84px;right:0;width:340px;z-index:20;padding:14px!important}.nb p{padding:10px;border-radius:10px;font-size:14px}.nb p.u{background:#12335f}
+.c{background:var(--c);border:1px solid var(--l);border-radius:24px;padding:26px 28px;backdrop-filter:blur(10px);margin-bottom:22px;transition:.25s}
+.c:hover{border-color:#2d6db3}
+.hero{background:linear-gradient(110deg,#0b2a5c,#0d4a94 70%,#1672b5);border-color:#2b78c8;position:relative;overflow:hidden;padding:36px 40px}
+.hero:after{content:"";position:absolute;right:-100px;top:-70px;width:420px;height:420px;border-radius:50%;border:1px solid #4bb7ff44;background:radial-gradient(#3fd0ff33,transparent 65%);pointer-events:none}
+.hero h1{margin:6px 0 10px}.robot{position:absolute;right:60px;top:50%;transform:translateY(-50%);z-index:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.in{width:100%;padding:13px 16px;border-radius:12px;background:#08193a;border:1px solid var(--l);outline:0}.in:focus{border-color:var(--a)}
+.b{padding:11px 20px;border-radius:12px;border:1px solid var(--a);color:var(--a);font-weight:700;background:#0c2a52;transition:.2s}.b:hover{transform:translateY(-2px);box-shadow:0 6px 20px #1a8cff33}
+.b.p{background:linear-gradient(90deg,#1a8cff,#25c3f5);color:#fff;border:0}.b:disabled{opacity:.5;cursor:default;transform:none}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.ib{color:var(--m)}
+.tg{display:inline-flex;gap:6px;align-items:center;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid}
+.tg.bl{color:var(--a);border-color:#2a74b8;background:#0d3a6a55}.tg.ok{color:var(--ok);border-color:#1f7a5c;background:#0d3f3366}.tg.wn{color:var(--w);border-color:#7a5a1f;background:#4a371366}
+.tags{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}.tabs button{padding:11px 18px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid transparent}
+.tabs button.on{background:#0f3a6e;border-color:#2a74b8;color:var(--a)}
+.pj h3{margin:12px 0 4px}.pj p{margin:6px 0}.bar{height:8px;border-radius:9px;background:#12335f;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#1a8cff,#25c3f5);transition:width .8s}
+.pr{padding:20px 0;border-bottom:1px solid var(--l)}.pr:last-child{border:0}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.f{padding:14px 18px;border-radius:14px;border:1px solid var(--l);background:#0a1f44}.f small{display:block;color:var(--m);font-size:15px}.f b{font-size:17px}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid #2a74b8;background:#0d3a6a55;color:#bfe3ff;font-weight:700;font-size:14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.chips .chip.on{background:var(--a);color:#04203f}
+.big{font-size:44px;font-weight:800;margin:8px 0}.pos{color:var(--ok);font-weight:700}.neg{font-weight:700}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fg label{display:grid;gap:6px;font-weight:600;color:var(--m);font-size:14px}.w2{grid-column:1/-1}
+.fg1{display:grid;gap:12px;margin-top:14px}
+.st{color:#4a6a96;font-size:22px}.st.on,.pick .on{color:#ffc542}.pick button{font-size:26px;color:#4a6a96}
+.chat{display:grid;grid-template-columns:290px 1fr;height:540px;padding:0;overflow:hidden}.cl{border-right:1px solid var(--l);overflow:auto}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 16px;width:100%;text-align:left}.ci.on,.ci:hover{background:#10294f}
+.cw{display:flex;flex-direction:column;min-height:0}.cm{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:6px}
+.bb{max-width:70%;padding:10px 15px;border-radius:20px;background:#17335f;width:fit-content;word-break:break-word}.bb.mine{margin-left:auto;background:linear-gradient(135deg,#1a8cff,#25c3f5)}
+.cf{display:flex;gap:10px;padding:12px;border-top:1px solid var(--l)}.cf .in{border-radius:99px}.send{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#1a8cff,#25c3f5);display:grid;place-items:center;flex:none}
+.qa{padding:18px 0;border-bottom:1px solid var(--l)}.qa h3{cursor:pointer;display:flex;justify-content:space-between;font-size:17px}.qa p{margin-top:10px;color:var(--m);white-space:pre-line}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative}.gate .c{width:min(440px,100%)}
+.mo{position:fixed;inset:0;z-index:50;background:#020a18b3;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.mb{width:min(560px,100%);max-height:88vh;overflow:auto;background:#0a2147;border:1px solid #2a74b8;border-radius:22px;padding:24px;animation:pop .25s}
+.ar{padding:14px 0;border-bottom:1px solid var(--l);display:grid;gap:8px}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+#ts{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:60;background:#0f3a6e;border:1px solid var(--a);padding:12px 20px;border-radius:14px;transition:.3s;pointer-events:none;max-width:90vw}#ts.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.top{padding:0 14px}.mode small,.logo.hd span{display:none}.burger{display:block}.app{grid-template-columns:1fr}
+.side{position:fixed;left:0;top:76px;margin:0;z-index:25;transform:translateX(-105%);transition:.3s;background:#071a37}.side.open{transform:none}
+.main{padding:0 16px 70px}.g3,.g4,.ig,.fg{grid-template-columns:1fr}.robot{display:none}.hero{padding:24px}h1{font-size:27px}.sg{font-size:14px;padding:9px 12px}
+.chat{grid-template-columns:1fr;height:auto}.cl{display:flex;border-right:0;border-bottom:1px solid var(--l)}.cw{height:460px}.nb{width:92vw}}
+</style></head><body><div id="app"></div><div id="md"></div><div id="ts"></div>
+<script>
+/* ===== CẤU HÌNH: dán Project URL và anon key của Supabase (Project Settings → API) ===== */
+const SUPABASE_URL='',SUPABASE_KEY='';
+/* ======================================================================================= */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+money=n=>Number(n).toLocaleString('vi-VN')+'đ',fd=d=>new Date(d).toLocaleDateString('vi-VN'),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const P={home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',plus:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8',folder:'M4 8h12v12H4zM8 8V4h12v12h-4',user:'M12 4a4 4 0 100 8 4 4 0 000-8zM5 21c0-4 3-6 7-6s7 2 7 6',wallet:'M4 7h14v13H4zM4 7l10-3v3M14 13h4',help:'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1-1.5 2M12 17v.1',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',compass:'M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z',bell:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4',bm:'M7 4h10v17l-5-4-5 4z',chat:'M4 5h16v11H10l-5 4v-4H4z',send:'M4 12L20 4l-6 16-3-7z',x:'M6 6l12 12M18 6L6 18',dn:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',list:'M4 7h16M4 12h16M4 17h16',clip:'M8 4h8v3H8zM6 6h12v15H6zM9 12h6M9 16h6',flask:'M9 3h6M10 3v6L5 19a1 1 0 001 1h12a1 1 0 001-1l-5-10V3'};
+const ic=(n,f)=>`<svg viewBox="0 0 24 24"${f?' fill="currentColor"':''}><path d="${P[n]}"/></svg>`;
+const TY={sv:'Khảo sát',pv:'Phỏng vấn',tn:'Thực nghiệm'},JB={sv:'Tham gia khảo sát',pv:'Đăng ký phỏng vấn',tn:'Tham gia thực nghiệm'};
+const sb=SUPABASE_URL?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const S={me:null,page:'home',tab:'all',mt:'all',q:'',nf:false,sbo:false,open:0,dep:0,peer:null,ps:[],sv:[],ap:[],nt:[]};
+const R=()=>S.me.role=='researcher';
+const ok=async p=>{const{data,error}=await p;if(error){toast(error.message);throw error}return data};
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),3500)}
+function modal(t,h){$('#md').innerHTML=`<div class="mo" data-a="x"><div class="mb"><div class="row"><h2>${t}</h2><button class="ib" data-a="x">${ic('x')}</button></div><div style="margin-top:14px">${h}</div></div></div>`}
+const stars=n=>[1,2,3,4,5].map(i=>`<span class="st${i<=n?' on':''}">★</span>`).join('');
+
+/* ---------- Đăng nhập / đăng ký ---------- */
+function authView(m='lg'){S.me=null;$('#app').innerHTML=`<div class="gate"><div class="c"><div class="logo"><i class="lg">${ic('compass')}</i>ResearchHub</div>
+<div class="tabs"><button class="${m=='lg'?'on':''}" data-a="auth" data-v="lg">Đăng nhập</button><button class="${m=='rg'?'on':''}" data-a="auth" data-v="rg">Đăng ký</button></div>
+<form id="${m}" class="fg1">${m=='rg'?`<input class="in" name="name" placeholder="Họ tên" required maxlength="100"><select class="in" name="role"><option value="participant">Tôi là Khách thể / Người tham gia</option><option value="researcher">Tôi là Nhà nghiên cứu</option></select><input class="in" name="unit" placeholder="Đơn vị công tác (dành cho nhà nghiên cứu)" maxlength="150">`:''}
+<input class="in" name="email" type="email" placeholder="Email" required><input class="in" name="password" type="password" minlength="6" placeholder="Mật khẩu (tối thiểu 6 ký tự)" required><button class="b p">${m=='lg'?'Đăng nhập':'Tạo tài khoản'}</button></form></div></div>`}
+function setupView(){$('#app').innerHTML=`<div class="gate"><div class="c"><h2>Chưa kết nối Supabase</h2><p class="m" style="margin-top:10px">Mở file <b>index.html</b> bằng trình soạn thảo, dán <b>Project URL</b> và <b>anon key</b> vào hai biến <b>SUPABASE_URL</b>, <b>SUPABASE_KEY</b> ở đầu phần script, rồi tải lại trang.</p></div></div>`}
+async function boot(){const{data:{user}}=await sb.auth.getUser();S.me=await ok(sb.from('profiles').select('*').eq('id',user.id).single());S.page='home';
+sb.removeAllChannels();sb.channel('rh').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${user.id}`},p=>{toast(p.new.body);if(S.page!='chat')render()})
+.on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`receiver=eq.${user.id}`},()=>{if(S.page=='chat')render();else toast('Bạn có tin nhắn mới')}).subscribe();render()}
+
+/* ---------- Khung giao diện ---------- */
+async function render(){try{
+S.me=await ok(sb.from('profiles').select('*').eq('id',S.me.id).single());S.nt=await ok(sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(8));
+const r=R(),N=r?[['home','Trang chủ','home'],['create','Tạo dự án','plus'],['manage','Quản lý dự án','folder'],['profile','Thông tin cá nhân','user'],['wallet','Ví cá nhân','wallet'],['chat','Tin nhắn','chat'],['support','Hỗ trợ','help'],['out','Đăng xuất','out']]:[['home','Trang chủ','home'],['explore','Khám phá','compass'],['profile','Thông tin cá nhân','user'],['wallet','Ví của tôi','wallet'],['chat','Tin nhắn','chat'],['support','Hỗ trợ','help'],['out','Đăng xuất','out']],
+un=S.nt.filter(n=>!n.read).length,id=(r?'TS. #':'#')+S.me.code;
+$('#app').innerHTML=`<header class="top"><button class="burger" data-a="menu">${ic('list')}</button><div class="logo hd"><i class="lg">${ic('compass')}</i><span>ResearchHub</span></div>
+<div class="mode"><small>Chế độ xem trải nghiệm:</small><span class="sg">${r?'Cổng Nhà nghiên cứu':'Cổng Khách thể / Người tham gia'}</span></div></header>
+<div class="app"><aside class="side${S.sbo?' open':''}"><div class="logo"><i class="lg">${ic('compass')}</i>ResearchHub</div>
+${r?'':`<div class="me"><i class="av">${ic('user')}</i><div><b>Khách thể</b><br><small class="m">ID: #${S.me.code}</small></div></div>`}
+${N.map(([k,t,i])=>`<button class="ni${S.page==k?' on':''}" data-a="go" data-v="${k}">${ic(i)}${t}</button>`).join('')}</aside>
+<main class="main"><div class="ub"><button class="bell" data-a="bell">${ic('bell')}${un?`<b class="bd">${un}</b>`:''}</button><div class="uid"><i class="av">${ic('user')}</i>${id}</div>
+${S.nf?`<div class="c nb">${S.nt.length?S.nt.map(n=>`<p class="${n.read?'':'u'}">${esc(n.body)}<br><small class="m">${fd(n.created_at)}</small></p>`).join(''):'<p class="m">Chưa có thông báo.</p>'}</div>`:''}</div>
+<div id="v"></div></main></div>`;
+$('#v').innerHTML=await V[S.page]();const m=$('#cm');if(m)m.scrollTop=m.scrollHeight}catch(e){console.error(e);$('#v')&&($('#v').innerHTML='<div class="c">Không tải được dữ liệu. Kiểm tra kết nối và đã chạy schema.sql chưa.</div>')}}
+
+/* ---------- Dữ liệu dùng chung ---------- */
+async function projects(){const[p,s,a]=await Promise.all([ok(sb.from('projects').select('*').eq('status','live').order('created_at',{ascending:false})),ok(sb.from('saved').select('project_id')),ok(sb.from('applications').select('project_id'))]);S.sv=s.map(x=>x.project_id);S.ap=a.map(x=>x.project_id);return S.ps=p}
+async function stats(){const p=await ok(sb.from('projects').select('*').eq('owner',S.me.id).order('created_at',{ascending:false})),tx=await ok(sb.from('wallet_tx').select('amount').eq('title','Chi phí dự án'));S.mp=p;
+return{p,html:`<div class="g3">${[['Tổng số dự án',p.length],['Tổng số mẫu thu thập',sum(p,'joined')+' / '+sum(p,'target')],['Ngân sách đã chi',money(-sum(tx,'amount'))]].map(([a,b])=>`<div class="c"><small class="m">${a}</small><h2 style="margin-top:6px;font-size:28px">${b}</h2></div>`).join('')}</div>`}}
+const card=p=>{const ap=S.ap.includes(p.id),sv=S.sv.includes(p.id);return`<div class="c pj"><div class="row"><span class="tg bl">● ${TY[p.type]}</span><button class="ib" data-a="save" data-v="${p.id}">${ic('bm',sv)}</button></div>
+<h3>${esc(p.title)}</h3><small class="m">${esc(p.topic||'')} · Đang thu thập</small><p>${esc(p.description||'')}</p><p class="m">Đơn vị nghiên cứu: ${esc(p.org||'—')} · Mẫu đã có: ${p.joined}/${p.target}</p>
+<div class="tags"><span class="tg wn">● Yêu cầu tối thiểu: ${p.min_minutes} phút</span><span class="tg ok">● Thưởng: ${money(p.reward)}</span></div>
+<div class="acts"><button class="b" data-a="det" data-v="${p.id}">Xem chi tiết</button><button class="b p" data-a="join" data-v="${p.id}"${ap||S.me.role!='participant'?' disabled':''}>${ap?'Đã tham gia':JB[p.type]}</button><button class="b" data-a="share">Chia sẻ</button></div></div>`};
+const list=()=>{const q=S.q.toLowerCase(),f=S.ps.filter(p=>(S.tab=='all'||(S.tab=='saved'?S.sv.includes(p.id):p.type==S.tab))&&(p.title+p.topic+p.description).toLowerCase().includes(q));return f.length?f.map(card).join(''):'<div class="c m">Chưa có nghiên cứu nào phù hợp. Hãy thử từ khoá hoặc mục khác.</div>'};
+const tabs=(a,cur,act)=>`<div class="tabs">${a.map(([k,t])=>`<button class="${cur==k?'on':''}" data-a="${act}" data-v="${k}">${t}</button>`).join('')}</div>`;
+const grid=a=>`<div class="ig">${a.map(([k,v])=>`<div class="f"><small>${k}</small><b>${esc(v||'Chưa cung cấp')}</b></div>`).join('')}</div>`;
+
+/* ---------- Các trang ---------- */
+const V={
+async home(){const me=S.me;if(R()){const s=await stats();return`<div class="c hero"><p>👋 Xin chào, TS. #${me.code}</p><h1>Quản lý nghiên cứu của bạn</h1><div class="acts"><button class="b p" data-a="go" data-v="create">+ Tạo dự án</button><button class="b" data-a="go" data-v="manage">Quản lý dự án</button></div></div>${s.html}`}
+const rv=await ok(sb.from('reviews').select('stars').eq('reviewee',me.id)),ps=(await projects()).slice(0,2);
+return`<div class="c hero"><p>👋 Xin chào, Khách thể #${me.code}</p><h1>Khám phá nghiên cứu phù hợp với bạn</h1><p>${rv.length?`Điểm uy tín ${(sum(rv,'stars')/rv.length).toFixed(1)} ★ · `:''}Tham gia nghiên cứu, đóng góp cho khoa học.</p></div>
+<h2 style="margin:26px 0 14px">Chọn hình thức tham gia</h2><div class="g3">${[['sv','clip','Bảng khảo sát','Trả lời trực tuyến • 5–20 phút','Thưởng dự kiến: 10.000đ–60.000đ'],['pv','chat','Tham gia phỏng vấn','Trao đổi trực tiếp/online • 30–50 phút','Thưởng dự kiến: 100.000đ–400.000đ'],['tn','flask','Tham gia thực nghiệm','Nhiệm vụ trực tuyến • 20–60 phút','Thưởng dự kiến: 60.000đ–400.000đ']].map(([k,i,t,a,b])=>`<div class="c" style="cursor:pointer" data-a="goex" data-v="${k}"><div style="color:var(--a)">${ic(i)}</div><h3 style="margin:10px 0 6px">${t}</h3><small class="m">${a}<br>${b}</small></div>`).join('')}</div>
+<div class="row" style="margin:14px 0"><h2>Dự án đang tuyển</h2><a data-a="go" data-v="explore">Xem tất cả →</a></div>${ps.length?ps.map(card).join(''):'<div class="c m">Hiện chưa có dự án nào đang tuyển.</div>'}`},
+async explore(){await projects();return`<h1>Khám phá nghiên cứu</h1><input class="in" id="q" style="margin-top:18px" placeholder="Tìm kiếm chủ đề nghiên cứu..." value="${esc(S.q)}">${tabs([['all','Tất cả'],['sv','Khảo sát'],['pv','Phỏng vấn'],['tn','Thực nghiệm'],['saved','Đã lưu']],S.tab,'tab')}<div id="list">${list()}</div>`},
+async create(){return`<h1>Tạo dự án</h1><p class="m" style="margin:6px 0 18px">Điền thông tin, tiêu chí tuyển chọn và đăng tải dự án.</p><form id="cp" class="c fg">
+<label>Hình thức<select class="in" name="type"><option value="sv">Khảo sát</option><option value="pv">Phỏng vấn</option><option value="tn">Thực nghiệm</option></select></label>
+<label>Tên dự án<input class="in" name="title" required minlength="5" maxlength="200"></label><label>Chủ đề<input class="in" name="topic" required maxlength="100"></label>
+<label>Số mẫu cần tuyển<input class="in" name="target" type="number" min="1" required></label><label>Thời gian tối thiểu (phút)<input class="in" name="min_minutes" type="number" min="1" value="5" required></label>
+<label>Thưởng mỗi khách thể (đ)<input class="in" name="reward" type="number" min="0" step="1000" value="3000" required></label>
+<label class="w2">Mô tả<textarea class="in" name="description" rows="3" required maxlength="1000"></textarea></label>
+<label class="w2">Đường dẫn khảo sát (Google Forms/Qualtrics, bắt đầu bằng https://)<input class="in" name="link" type="url" placeholder="https://"></label>
+<label>Tuổi từ<input class="in" name="age_min" type="number" min="0"></label><label>Đến tuổi<input class="in" name="age_max" type="number" min="0"></label>
+<label>Giới tính<select class="in" name="gender"><option value="">Tất cả</option><option>Nam</option><option>Nữ</option></select></label>
+<div class="acts w2"><button class="b p" value="live">Xác nhận &amp; Đăng tải dự án</button><button class="b" value="draft">Lưu bản nháp</button></div></form>`},
+async manage(){const{p,html}=await stats(),f=p.filter(x=>S.mt=='all'||x.status==S.mt),n=s=>p.filter(x=>x.status==s).length,T={live:['ok','Đang thu thập'],done:['bl','Đã hoàn thành'],draft:['wn','Bản nháp']};
+return`<div class="row"><div><h1>Quản lý dự án</h1><p class="m">Theo dõi tiến độ và kiểm duyệt mẫu ẩn danh.</p></div><button class="b p" data-a="go" data-v="create">+ Tạo dự án</button></div><div style="height:18px"></div>${html}
+${tabs([['all',`Tất cả (${p.length})`],['live',`Đang diễn ra (${n('live')})`],['done',`Đã hoàn thành (${n('done')})`],['draft',`Bản nháp (${n('draft')})`]],S.mt,'mt')}
+<div class="c">${f.length?f.map(x=>{const pc=Math.round(x.joined/x.target*100);return`<div class="pr"><div class="row"><div><b style="font-size:18px">${esc(x.title)}</b><br><small class="m">${esc(x.code)} · Ngày tạo: ${fd(x.created_at)} · Thời gian tối thiểu: ${x.min_minutes} phút</small></div><span class="tg ${T[x.status][0]}">● ${T[x.status][1]}</span></div>
+<div class="bar"><i style="width:${pc}%"></i></div><div class="row"><small class="m">${x.joined}/${x.target} mẫu – ${pc}%</small><div class="acts" style="margin:0">${x.status=='draft'?`<button class="b p" data-a="pub" data-v="${x.id}">Đăng dự án</button><button class="b" data-a="del" data-v="${x.id}">Xoá</button>`:`<button class="b" data-a="apps" data-v="${x.id}">Xem chi tiết mẫu</button>`}</div></div></div>`}).join(''):'<p class="m">Chưa có dự án nào ở mục này. Bấm “Tạo dự án” để bắt đầu.</p>'}</div>`},
+async profile(){const me=S.me,r=R();let rv=[];if(!r)rv=await ok(sb.from('reviews').select('stars,comment,created_at').eq('reviewee',me.id).order('created_at',{ascending:false}));
+return`<h1>Thông tin cá nhân</h1><p class="m" style="margin:6px 0 18px">${r?'Thông tin nhà nghiên cứu.':'Hồ sơ khách thể ẩn danh · #'+me.code}</p><div class="c"><div class="row"><h2>${r?'Hồ sơ nhà nghiên cứu · #'+me.code:'Thông tin nhân khẩu học'}</h2><button class="b" data-a="edit">Chỉnh sửa</button></div>
+${grid(r?[['Mã định danh','#'+me.code],['Họ tên',me.full_name],['Đơn vị',me.unit],['Tuổi',me.age],['Giới tính',me.gender],['Nghề nghiệp',me.occupation]]:[['Mã định danh','#'+me.code],['Tuổi',me.age],['Giới tính',me.gender],['Nghề nghiệp',me.occupation]])}
+<p class="m">${r?'Thông tin cá nhân chỉ hiển thị trong hồ sơ của vai trò tương ứng; khách thể chỉ được nhận diện bằng mã ẩn danh.':'Nhà nghiên cứu chỉ xem mã khách thể ẩn danh và thông tin cần thiết cho nghiên cứu.'}</p></div>
+${r?'':`<div class="c"><div class="row"><h2>Chủ đề bạn quan tâm</h2><button class="b" data-a="edit">Chỉnh sửa</button></div><div class="chips">${(me.interests||[]).map(i=>`<span class="chip">${esc(i)}</span>`).join('')||'<span class="m">Chưa chọn chủ đề nào.</span>'}</div></div>
+<div class="c"><h2>Đánh giá</h2>${rv.length?`<div class="big">${(sum(rv,'stars')/rv.length).toFixed(1)} <small class="m">/ 5 · ${rv.length} đánh giá</small></div>`+rv.map(x=>`<div class="pr"><div>${stars(x.stars)}</div><p>${esc(x.comment||'')}</p><small class="m">${fd(x.created_at)}</small></div>`).join(''):'<p class="m" style="margin-top:8px">Chưa có đánh giá. Hoàn thành nghiên cứu để nhận đánh giá từ nhà nghiên cứu.</p>'}</div>`}`},
+async wallet(){const me=S.me,r=R(),tx=await ok(sb.from('wallet_tx').select('*').order('created_at',{ascending:false}).limit(30}));
+return`<h1>${r?'Ví cá nhân &amp; Thanh toán':'Ví của tôi'}</h1><div class="c hero" style="margin-top:18px"><p>${r?'Số dư khả dụng':'Số dư hiện tại'}</p><div class="big">${money(me.balance)}</div>
+${r?`<p>Chọn mệnh giá nạp</p><div class="chips">${[500000,1000000,2000000,5000000].map(v=>`<button class="b p" style="${S.dep==v?'outline:2px solid #fff':''}" data-a="chip" data-v="${v}">${money(v)}</button>`).join('')}</div><p>${S.dep?'Đã chọn: '+money(S.dep):'Chưa chọn mệnh giá'}</p><p style="margin:12px 0 6px;font-weight:700;font-size:14px">Phương thức</p><select class="in" id="pm"><option>QR Pay / VietQR</option><option>Chuyển khoản ngân hàng</option></select><small class="m">Nạp tiền thử nghiệm: chưa kết nối cổng thanh toán thật.</small><div class="acts"><button class="b p" data-a="dep">Nạp tiền ngay</button></div>`
+:`<p>${me.balance>=200000?'Đủ điều kiện rút tiền':'Chưa đủ điều kiện rút tiền (tối thiểu 200.000đ)'}</p><div class="acts"><button class="b p" data-a="wd">Rút tiền →</button></div>`}</div>
+<div class="c"><h2>Lịch sử giao dịch</h2>${tx.length?tx.map(t=>`<div class="pr row"><span class="m">${esc(t.title)} · ${fd(t.created_at)}${t.note?' · '+esc(t.note):''}</span><span class="${t.amount>0?'pos':'neg'}">${t.amount>0?'+':'-'}${money(Math.abs(t.amount))}</span></div>`).join(''):'<p class="m" style="margin-top:8px">Chưa có giao dịch nào.</p>'}</div>`},
+async chat(){const me=S.me.id,ids=new Set(),[m,a]=await Promise.all([ok(sb.from('messages').select('sender,receiver')),R()?ok(sb.from('applications').select('participant_id')):ok(sb.from('applications').select('projects(owner)'))]);
+m.forEach(x=>ids.add(x.sender==me?x.receiver:x.sender));a.forEach(x=>ids.add(R()?x.participant_id:x.projects?.owner));ids.delete(undefined);
+const ps=ids.size?await ok(sb.from('profiles').select('id,code,role').in('id',[...ids])):[];if(!ids.has(S.peer))S.peer=ps[0]?.id||null;
+const ms=S.peer?await ok(sb.from('messages').select('*').or(`and(sender.eq.${me},receiver.eq.${S.peer}),and(sender.eq.${S.peer},receiver.eq.${me})`).order('created_at')):[],nm=p=>(p.role=='researcher'?'TS. #':'Khách thể #')+p.code,pe=ps.find(p=>p.id==S.peer);
+return`<h1>Tin nhắn</h1><div class="c chat" style="margin-top:18px"><div class="cl">${ps.map(p=>`<button class="ci${p.id==S.peer?' on':''}" data-a="peer" data-v="${p.id}"><i class="av">${ic('user')}</i><b>${nm(p)}</b></button>`).join('')||'<p class="m" style="padding:18px">Chưa có cuộc trò chuyện. Bạn nhắn được khi đã có đơn tham gia giữa hai bên.</p>'}</div>
+<div class="cw">${pe?`<div class="row" style="padding:14px 18px;border-bottom:1px solid var(--l);justify-content:flex-start"><i class="av">${ic('user')}</i><b>${nm(pe)}</b></div><div class="cm" id="cm">${ms.map(x=>`<div class="bb${x.sender==me?' mine':''}">${esc(x.body)}</div>`).join('')||'<p class="m">Hãy gửi lời chào đầu tiên.</p>'}</div>
+<form class="cf" id="cf"><input class="in" id="ci" placeholder="Aa" autocomplete="off" maxlength="2000" required><button class="send">${ic('send')}</button></form>`:'<p class="m" style="padding:24px">Chọn một cuộc trò chuyện.</p>'}</div></div>`},
+async support(){const r=R(),F=r?[['Làm sao để đăng tải bảng khảo sát lên hệ thống?','Bước 1: Chọn “Tạo dự án” và hình thức khảo sát bảng hỏi.\nBước 2: Điền tên, mô tả, tiêu chí tuyển chọn, đường dẫn khảo sát và thời gian tối thiểu.\nBước 3: Xem lại thông tin, chọn “Xác nhận & Đăng tải dự án” để đăng.'],['Cách cài đặt mã xác nhận hoàn thành (Completion Code) trên Google Forms/Qualtrics?','Hiển thị một mã ở trang cảm ơn cuối khảo sát, rồi dùng mã đó để đối chiếu khi xác nhận hoàn thành cho từng khách thể.'],['Cơ chế kiểm soát “Thời gian làm bài tối thiểu” hoạt động như thế nào?','Bạn đặt số phút tối thiểu khi tạo dự án. Chỉ xác nhận hoàn thành những khách thể làm bài đủ thời gian này.']]:[['Cách làm bài khảo sát nhận tiền?','Bạn chỉ cần đăng nhập bằng mã định danh, chọn khảo sát phù hợp, nhấn “Tham gia”, hoàn thành đúng yêu cầu và đảm bảo thời gian làm bài tối thiểu để nhận thưởng.']];
+return`<div class="c hero"><h1>${r?'Trung tâm hỗ trợ Nhà nghiên cứu':'Hỗ trợ — Chúng tôi luôn sẵn sàng hỗ trợ bạn!'}</h1><p>${r?'Tài liệu, hướng dẫn và giải đáp cho hành trình nghiên cứu của bạn.':'Mọi câu hỏi của bạn đều xứng đáng được lắng nghe.'}</p><input class="in" id="sq" style="max-width:640px;margin-top:20px" placeholder="${r?'Tìm kiếm câu hỏi, hướng dẫn tạo dự án...':'Tìm kiếm câu hỏi thường gặp...'}">
+<svg class="robot" viewBox="0 0 100 110" style="width:110px;height:120px;stroke:none"><rect x="22" y="30" width="56" height="48" rx="16" fill="#e9eaff"/><rect x="30" y="42" width="40" height="22" rx="10" fill="#1d2f6b"/><circle cx="41" cy="53" r="4" fill="#35b6ff"/><circle cx="59" cy="53" r="4" fill="#35b6ff"/><rect x="38" y="20" width="24" height="8" rx="4" fill="#f5a524"/><rect x="42" y="68" width="16" height="4" rx="2" fill="#1d2f6b"/><circle cx="18" cy="48" r="6" fill="#ff5d7a"/><circle cx="82" cy="48" r="6" fill="#ff5d7a"/></svg></div>
+<div class="c"><h2>Một số câu hỏi thường gặp</h2>${F.map(([q,a],i)=>`<div class="qa"><h3 data-a="acc" data-v="${i}">${q}${ic(S.open==i?'up':'dn')}</h3>${S.open==i?`<p>${a}</p>`:''}</div>`).join('')}</div>`}};
+
+/* ---------- Hành động ---------- */
+const A={
+auth:v=>authView(v),menu(){S.sbo=!S.sbo;render()},
+async go(v){if(v=='out'){await sb.auth.signOut();return authView()}S.page=v;S.sbo=false;S.nf=false;render();scrollTo(0,0)},
+goex(v){S.tab=v;A.go('explore')},tab(v){S.tab=v;render()},mt(v){S.mt=v;render()},x(){$('#md').innerHTML=''},chip(v){S.dep=+v;render()},acc(v){S.open=S.open==v?-1:+v;render()},peer(v){S.peer=v;render()},
+async bell(){if(S.nf)await sb.from('notifications').update({read:true}).eq('user_id',S.me.id).eq('read',false);S.nf=!S.nf;render()},
+async save(v){const on=S.sv.includes(v);await ok(on?sb.from('saved').delete().match({user_id:S.me.id,project_id:v}):sb.from('saved').insert({user_id:S.me.id,project_id:v}));render()},
+share(){navigator.clipboard?.writeText(location.href).then(()=>toast('Đã sao chép liên kết'),()=>toast(location.href))},
+det(v){const p=S.ps.find(x=>x.id==v),c=[p.age_min||p.age_max?`Tuổi ${p.age_min??'—'}–${p.age_max??'—'}`:'',p.gender?'Giới tính: '+p.gender:''].filter(Boolean).join(' · ')||'Không giới hạn';
+modal(esc(p.title),`<p><span class="tg bl">${TY[p.type]}</span></p><p style="margin:12px 0">${esc(p.description)}</p><p class="m">Chủ đề: ${esc(p.topic)}<br>Đơn vị: ${esc(p.org||'—')}<br>Mẫu: ${p.joined}/${p.target} · Tối thiểu ${p.min_minutes} phút · Thưởng ${money(p.reward)}<br>Tiêu chí: ${c}</p>`)},
+async join(v){await ok(sb.rpc('apply_project',{pid:v}));const p=S.ps.find(x=>x.id==v);if(p?.link&&/^https:\/\//.test(p.link))window.open(p.link,'_blank','noopener');toast('Đã đăng ký tham gia');render()},
+async pub(v){await ok(sb.from('projects').update({status:'live'}).eq('id',v));toast('Đã đăng dự án');render()},
+async del(v){if(confirm('Xoá bản nháp này?')){await ok(sb.from('projects').delete().eq('id',v));render()}},
+async apps(v){S.cp=v;const L=await ok(sb.from('applications').select('id,status,created_at,profiles(code),reviews(stars,comment)').eq('project_id',v).order('created_at'));
+modal('Chi tiết mẫu',L.length?L.map(a=>{const rv=[].concat(a.reviews||[])[0];return`<div class="ar"><div class="row"><b>#${esc(a.profiles?.code)}</b><span class="tg ${a.status=='completed'?'ok':'wn'}">${a.status=='completed'?'Hoàn thành':'Đang tham gia'}</span></div>`+(a.status=='joined'?`<button class="b p" data-a="done" data-v="${a.id}">Xác nhận hoàn thành &amp; trả thưởng</button>`:rv?`<div>${stars(rv.stars)}</div><small class="m">${esc(rv.comment||'')}</small>`:`<div class="pick" data-s="0">${[1,2,3,4,5].map(i=>`<button data-a="star" data-v="${i}">★</button>`).join('')}</div><input class="in rv" placeholder="Nhận xét về khách thể" maxlength="500"><button class="b" data-a="rate" data-v="${a.id}">Gửi đánh giá</button>`)+'</div>'}).join(''):'<p class="m">Chưa có khách thể tham gia.</p>')},
+star(v,t){const p=t.parentNode;p.dataset.s=v;[...p.children].forEach((b,i)=>b.classList.toggle('on',i<v))},
+async done(v){await ok(sb.rpc('complete_application',{aid:v}));toast('Đã trả thưởng cho khách thể');A.apps(S.cp);render()},
+async rate(v,t){const r=t.closest('.ar'),s=+r.querySelector('.pick').dataset.s;if(!s)return toast('Hãy chọn số sao');await ok(sb.rpc('rate_application',{aid:v,s,note:r.querySelector('.rv').value}));toast('Đã gửi đánh giá');A.apps(S.cp)},
+async dep(){if(!S.dep)return toast('Hãy chọn mệnh giá nạp');await ok(sb.rpc('deposit',{amt:S.dep,method:$('#pm').value}));S.dep=0;toast('Đã nạp tiền');render()},
+wd(){modal('Rút tiền',`<form id="wf" class="fg1"><label class="m">Số tiền (tối thiểu 200.000đ, tối đa ${money(S.me.balance)})<input class="in" name="amt" type="number" min="200000" step="1000" required></label><button class="b p">Gửi yêu cầu rút tiền</button></form>`)},
+edit(){const m=S.me,r=R();modal('Chỉnh sửa hồ sơ',`<form id="pf" class="fg1"><input class="in" name="full_name" placeholder="Họ tên (chỉ mình bạn thấy)" value="${esc(m.full_name)}" maxlength="100"><input class="in" name="age" type="number" min="0" max="120" placeholder="Tuổi" value="${m.age??''}"><select class="in" name="gender"><option value="">Giới tính</option>${['Nữ','Nam','Khác'].map(g=>`<option${m.gender==g?' selected':''}>${g}</option>`).join('')}</select><input class="in" name="occupation" placeholder="Nghề nghiệp" value="${esc(m.occupation)}" maxlength="100">${r?`<input class="in" name="unit" placeholder="Đơn vị" value="${esc(m.unit)}" maxlength="150">`:`<input class="in" name="interests" placeholder="Chủ đề quan tâm, cách nhau bằng dấu phẩy" value="${esc((m.interests||[]).join(', '))}">`}<button class="b p">Lưu thay đổi</button></form>`)}};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||(t.classList.contains('mo')&&e.target!==t))return;try{await A[t.dataset.a]?.(t.dataset.v,t)}catch(x){console.error(x)}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#list').innerHTML=list()}if(e.target.id=='sq'){const q=e.target.value.toLowerCase();document.querySelectorAll('.qa').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'':'none')}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,id=f.id,d=Object.fromEntries(new FormData(f));try{
+if(id=='lg'){await ok(sb.auth.signInWithPassword({email:d.email,password:d.password}));boot()}
+else if(id=='rg'){const r=await ok(sb.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.name,role:d.role,unit:d.unit}}}));r.session?boot():(toast('Đã tạo tài khoản. Hãy kiểm tra email để xác nhận rồi đăng nhập.'),authView('lg'))}
+else if(id=='cp'){if(d.link&&!/^https:\/\//.test(d.link))return toast('Đường dẫn phải bắt đầu bằng https://');const t=d.type;await ok(sb.from('projects').insert({owner:S.me.id,code:'RH-'+t.toUpperCase()+'-'+(100+Math.floor(Math.random()*900)),type:t,title:d.title.trim(),topic:d.topic,description:d.description,org:S.me.unit||'',target:+d.target,min_minutes:+d.min_minutes,reward:+d.reward,link:d.link||null,age_min:d.age_min?+d.age_min:null,age_max:d.age_max?+d.age_max:null,gender:d.gender||null,status:e.submitter.value}));toast(e.submitter.value=='live'?'Đã đăng dự án':'Đã lưu bản nháp');S.mt='all';A.go('manage')}
+else if(id=='pf'){const u={full_name:d.full_name||null,age:d.age?+d.age:null,gender:d.gender||null,occupation:d.occupation||null};if(R())u.unit=d.unit||null;else u.interests=(d.interests||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,10);await ok(sb.from('profiles').update(u).eq('id',S.me.id));A.x();toast('Đã lưu hồ sơ');render()}
+else if(id=='wf'){await ok(sb.rpc('request_withdraw',{amt:+d.amt}));A.x();toast('Đã gửi yêu cầu rút tiền');render()}
+else if(id=='cf'){const b=d.ci?.trim()||$('#ci').value.trim();if(!b||!S.peer)return;await ok(sb.from('messages').insert({sender:S.me.id,receiver:S.peer,body:b}));render()}
+}catch(x){console.error(x)}});
+(async()=>{if(!sb)return setupView();const{data:{session}}=await sb.auth.getSession();session?boot():authView()})();
+</script></body></html>
